@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sticky-Notes</title>
+    <link rel="stylesheet" href="./style3.css"/>
+</head>
+<body>
+    <div id="header"></div>
+    <div id="header2"></div>
+
+    <section id="middle">
+        <h2>Sticky Notes</h2>
+        <div id="boxes">
+        </div>
+    </section>
+    <form id="form">
+        <input type="text" id="message" autocomplete="off" placeholder="Type here"/>
+        <button id="btn1" type="submit">Submit</button>
+    </form>
+</body>
+</html>
+<script>
+const form = document.getElementById('form')
+const box = document.getElementById('boxes')
+const message = document.getElementById('message')
+
+async function submit(){
+
+    const dataObj = {
+        post: message.value
+    }
+    
+    const res = await fetch('/posts', {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify(dataObj)
+    })
+
+    if (!res.ok){
+        window.alert('There was a server issue')
+        return
+    }
+
+    const data = await res.json()
+    const msg = document.createElement('div')
+    msg.innerText = message.value
+    msg.dataset.id = data.id
+
+    box.appendChild(msg)
+    message.value = ''
+
+    msg.addEventListener('click', async () => {
+        const res = await fetch(`/posts/${data.id}`, {
+            method: "DELETE"
+        })
+        
+        if (!res.ok){
+            window.alert('There was a server error')
+            return
+        }
+        
+        msg.remove()
+
+    })
+}
+
+form.addEventListener('submit', (e) => {
+    e.preventDefault()
+    submit()
+})
+
+async function load(){
+    const res = await fetch('/posts', {
+        method: "GET"
+    })
+
+    if (!res.ok){
+        return
+    }
+
+    const data = await res.json()
+    data.posts.forEach(item => {
+        const div = document.createElement('div')
+        div.innerText = item.post
+        div.dataset.id = item.id
+        box.appendChild(div)
+    
+
+        div.addEventListener('click', async () => {
+            const res = await fetch(`/posts/${div.dataset.id}`, {
+                method: "DELETE"
+            })
+        
+            if (!res.ok){
+                window.alert('There was a server error')
+                return
+            }
+        
+            div.remove()
+
+        })
+    })
+}
+load()
+
+
+</script>

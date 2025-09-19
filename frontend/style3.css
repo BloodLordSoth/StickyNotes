@@ -1,0 +1,86 @@
+body {
+    margin: 0 auto;
+    background: #111;
+}
+#middle {
+    display: flex;
+    justify-content: center;
+    flex-direction: column;
+    align-items: center;
+}
+#middle h2 {
+    color: pink;
+    font-size: 42px;
+    font-family: cursive;
+    animation: play 0.5s infinite;
+    text-shadow: 2px 2px 4px black;
+}
+#boxes {
+    gap: 2rem;
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    padding: 3rem 2rem;
+}
+#boxes div {
+    background-color: lightgreen;
+    width: 150px;
+    color: black;
+    font-size: 22px;
+    font-family: cursive;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+    text-shadow: 1px 1px 2px rgb(98, 97, 97);
+    height: 150px;
+    border-radius: 20px;
+}
+#boxes div:hover {
+    background-color: transparent;
+    cursor: pointer;
+    box-shadow: 2px 2px 4px rgb(98, 97, 97);
+    border: 2px solid lightgreen;
+    color: white;
+}
+#form {
+    display: flex;
+    justify-content: center;
+}
+#message {
+    color: black;
+    background: lightgreen;
+    text-shadow: 1px 1px 2px rgb(99, 97, 97);
+    border-radius: 7px;
+    margin-right: 10px;
+    padding: 4px;
+}
+#btn1 {
+    width: 80px;
+    background-color: transparent;
+    border: 2px solid lightgreen;
+    color: white;
+    box-shadow: 1px 1px 2px rgb(122, 118, 118);
+    border-radius: 6px;
+    height: 27px;
+}
+#btn1:hover {
+    box-shadow: none;
+    background: lightgreen;
+    color: black;
+}
+#header {
+    height: 50px;
+    background: lightgreen;
+}
+#header2 {
+    height: 100px;
+    background: linear-gradient(to bottom, lightgreen, #222);
+}
+
+
+@keyframes play {
+    0% { color: lightgreen; }
+    50% { color: white; }
+    100% { color: lightgreen; }
+}
